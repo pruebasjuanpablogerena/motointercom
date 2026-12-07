@@ -291,7 +291,10 @@ class RadioActivity : AppCompatActivity() {
                 emisora.nombre.lowercase().contains(texto) ||
                 emisora.info.lowercase().contains(texto)
             coincideDepartamento && coincideTexto
-        }
+        }.sortedBy { !esFavorita(it) }
+        // ↑ Las favoritas salen DE PRIMERAS en cualquier lista (todas, un
+        // departamento o una búsqueda), sin tener que abrir "Mis favoritas".
+        // El resto sigue en orden alfabético, igual que antes.
 
         if (adaptador == null) {
             adaptador = AdaptadorEmisoras()
@@ -321,7 +324,13 @@ class RadioActivity : AppCompatActivity() {
             else -> " en $departamento"
         }
         val busqueda = if (texto.isNotEmpty()) " con \"${txtBuscar.text.toString().trim()}\"" else ""
-        txtContadorEmisoras.text = "📻 $numero $palabra$busqueda$donde"
+        val favoritasArriba = if (departamento != MIS_FAVORITAS) emisorasFiltradas.count { esFavorita(it) } else 0
+        val notaFavoritas = when {
+            favoritasArriba == 1 -> " · ⭐ tu favorita va de primera"
+            favoritasArriba > 1 -> " · ⭐ tus $favoritasArriba favoritas van de primeras"
+            else -> ""
+        }
+        txtContadorEmisoras.text = "📻 $numero $palabra$busqueda$donde$notaFavoritas"
     }
 
     // ---------- Favoritas ----------
