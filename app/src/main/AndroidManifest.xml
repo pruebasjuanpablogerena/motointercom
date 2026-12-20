@@ -41,10 +41,16 @@
         android:usesCleartextTraffic="true"
         android:supportsRtl="true">
 
+        <!-- Sin bloqueo en vertical: la app se acomoda a la pantalla, así sirve en el
+             celular (vertical) y en la tablet del carro (horizontal).
+             configChanges: al girar la pantalla NO se reinicia (no se corta la
+             llamada ni la grabación); el contenido solo se reacomoda.
+             Radio Online sí se reinicia al girar, para usar su diseño horizontal
+             (layout-land); la radio sigue sonando igual. -->
         <activity
             android:name=".MainActivity"
             android:exported="true"
-            android:screenOrientation="portrait">
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -61,13 +67,12 @@
 
         <activity
             android:name=".RadioActivity"
-            android:exported="false"
-            android:screenOrientation="portrait" />
+            android:exported="false" />
 
         <activity
             android:name=".SalaInternetActivity"
             android:exported="true"
-            android:screenOrientation="portrait">
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden">
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />

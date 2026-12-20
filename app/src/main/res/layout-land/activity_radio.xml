@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Radio Online en HORIZONTAL (tablet del carro, o celular girado).
+     Mismos elementos que el diseño vertical (layout/activity_radio.xml), pero
+     repartidos en dos columnas: a la izquierda la búsqueda y la lista de
+     emisoras; a la derecha lo que está sonando y sus botones. Así la lista no
+     queda apretada en pantallas bajitas como 1024 x 600. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="horizontal"
+    android:background="@color/motero_fondo">
+
+    <!-- ===== Columna izquierda: buscar y lista ===== -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1.2"
+        android:orientation="vertical">
+
+        <!-- Encabezado: flecha para volver atrás + título -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingTop="10dp"
+            android:paddingBottom="6dp"
+            android:paddingHorizontal="8dp">
+
+            <TextView
+                android:id="@+id/btnAtras"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:gravity="center"
+                android:text="←"
+                android:textColor="@color/motero_texto"
+                android:textSize="26sp"
+                android:clickable="true"
+                android:focusable="true"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Atrás" />
+
+            <TextView
+                android:id="@+id/txtTituloRadio"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="📻 Radio Online"
+                android:textColor="@color/motero_acento"
+                android:textSize="22sp"
+                android:textStyle="bold"
+                android:gravity="center" />
+
+            <View
+                android:layout_width="44dp"
+                android:layout_height="1dp" />
+        </LinearLayout>
+
+        <!-- Buscar y departamento, uno al lado del otro para ahorrar altura -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginBottom="6dp">
+
+            <EditText
+                android:id="@+id/txtBuscar"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginEnd="8dp"
+                android:hint="Buscar emisora..."
+                android:textColorHint="@color/motero_texto_tenue"
+                android:textColor="@color/motero_texto"
+                android:background="@drawable/bg_panel"
+                android:padding="12dp"
+                android:inputType="text" />
+
+            <Spinner
+                android:id="@+id/spinnerDepartamento"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="@drawable/bg_desplegable"
+                android:padding="8dp"
+                android:paddingEnd="52dp" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/txtContadorEmisoras"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="20dp"
+            android:layout_marginBottom="6dp"
+            android:text="Cargando emisoras..."
+            android:textColor="@color/motero_texto_tenue"
+            android:textSize="13sp" />
+
+        <ListView
+            android:id="@+id/listaEmisoras"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:paddingHorizontal="12dp"
+            android:paddingBottom="8dp"
+            android:clipToPadding="false"
+            android:divider="@null"
+            android:dividerHeight="6dp" />
+    </LinearLayout>
+
+    <!-- ===== Columna derecha: lo que está sonando ===== -->
+    <ScrollView
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="0.8"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_panel"
+            android:padding="16dp"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="16dp"
+            android:layout_marginEnd="16dp">
+
+            <TextView
+                android:id="@+id/txtReproduciendo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Selecciona una emisora"
+                android:textColor="@color/motero_texto"
+                android:textStyle="bold"
+                android:layout_marginBottom="10dp" />
+
+            <Button
+                android:id="@+id/btnDetenerRadio"
+                style="@style/BotonMoteroAlerta"
+                android:text="Detener"
+                android:enabled="false"
+                android:layout_marginBottom="10dp" />
+
+            <Switch
+                android:id="@+id/switchCompartirRadio"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Compartir esta radio con el pasajero"
+                android:textColor="@color/motero_texto"
+                android:thumbTint="@color/switch_thumb_color"
+                android:trackTint="@color/switch_track_color" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>
