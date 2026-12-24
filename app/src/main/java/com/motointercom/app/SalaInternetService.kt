@@ -442,6 +442,10 @@ class SalaInternetService : Service() {
     }
 
     private fun pedirAudioFocus() {
+        // Si la radio está sonando, la sala NO le quita el sonido de forma permanente
+        // (la radio nueva se pausaría). La radio solo baja el volumen mientras suena
+        // un audio de la sala (ver pedirFocoMomentaneo).
+        if (PuenteRadio.estaSonando()) return
         val atributos = AudioAttributes.Builder()
             .setUsage(AudioAttributes.USAGE_VOICE_COMMUNICATION)
             .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)

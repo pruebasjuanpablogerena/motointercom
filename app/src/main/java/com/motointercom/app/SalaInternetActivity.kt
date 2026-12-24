@@ -163,9 +163,7 @@ class SalaInternetActivity : AppCompatActivity(), SalaInternetService.Escucha {
         findViewById<View>(R.id.btnAtras).setOnClickListener { finish() }
         btnRadioSala.setOnClickListener {
             // La radio desde la sala es solo para escucharla uno mismo (no se comparte).
-            startActivity(
-                Intent(this, RadioActivity::class.java).putExtra(RadioActivity.EXTRA_SOLO_ESCUCHAR, true)
-            )
+            PuenteRadio.abrir(this)
         }
         txtCodigoActual = findViewById(R.id.txtCodigoActual)
         txtEstadoInternet = findViewById(R.id.txtEstadoInternet)
@@ -324,7 +322,7 @@ class SalaInternetActivity : AppCompatActivity(), SalaInternetService.Escucha {
         super.onResume()
         pantallaVisible = true
         // El botón de radio muestra qué emisora está sonando, si hay alguna.
-        btnRadioSala.text = ReproductorRadio.emisoraActual?.let { "📻 Sonando: ${it.nombre} (cambiar o detener)" }
+        btnRadioSala.text = PuenteRadio.nombreSonando()?.let { "📻 Sonando: $it (cambiar o detener)" }
             ?: "📻 Escuchar radio (solo para mí)"
         servicio?.establecerPantallaDeSalaVisible(true)
     }

@@ -17,6 +17,8 @@
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-feature android:name="android.hardware.camera" android:required="false" />
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- La radio (Radio Fm Plus) revisa si hay internet antes de conectar. -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
@@ -65,6 +67,52 @@
             android:screenOrientation="fullSensor"
             tools:replace="screenOrientation" />
 
+        <!-- ===== Radio Online (Radio Fm Plus) =====
+             La radio nueva vive en su propia carpeta de código (co/radio) para
+             que se pueda actualizar copiándola de nuevo desde el proyecto
+             Radio Fm Plus. "Radio Online" del menú y "Escuchar radio" de la sala
+             abren esta pantalla. -->
+        <activity
+            android:name="co.radio.Main"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:theme="@style/Inicio"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden" />
+
+        <!-- Botones de play/pausa/siguiente del casco, del volante o de los audífonos. -->
+        <receiver
+            android:name="co.radio.Botones"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MEDIA_BUTTON" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Deja sonando la radio nueva fuera de su pantalla (con su notificación). -->
+        <service
+            android:name="co.radio.RadioService"
+            android:stopWithTask="false"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback" />
+
+        <!-- ===== Android Auto =====
+             La radio aparece en la pantalla del carro como app de música.
+             (Si la app no se instaló desde la Play Store, en Android Auto hay
+             que activar "Fuentes desconocidas" en el menú de desarrollador.) -->
+        <meta-data
+            android:name="com.google.android.gms.car.application"
+            android:resource="@xml/automotive_app_desc" />
+
+        <service
+            android:name="co.radio.RadioAndroidAuto"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.media.browse.MediaBrowserService" />
+            </intent-filter>
+        </service>
+
+        <!-- Radio anterior de MotoIntercom: se deja en el código (no se borra nada),
+             pero los botones ya abren la radio nueva. -->
         <activity
             android:name=".RadioActivity"
             android:exported="false" />

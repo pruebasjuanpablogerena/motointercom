@@ -1,0 +1,1 @@
+<resources><style name="Inicio" parent="@android:style/Theme.Material.NoActionBar"><item name="android:windowBackground">@color/inicio</item><item name="android:statusBarColor">@color/inicio</item><item name="android:navigationBarColor">@color/inicio</item></style><color name="inicio">#535DA4</color></resources>

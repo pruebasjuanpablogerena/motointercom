@@ -78,7 +78,7 @@ object BotonRadioOff {
                 }
                 MotionEvent.ACTION_UP -> {
                     if (!seMovio) {
-                        ReproductorRadio.detener()
+                        PuenteRadio.apagar()
                         Toast.makeText(actividad, "Radio apagada", Toast.LENGTH_SHORT).show()
                     }
                     true
@@ -88,13 +88,13 @@ object BotonRadioOff {
         }
 
         val actualizar: () -> Unit = {
-            boton.visibility = if (ReproductorRadio.estaSonando()) View.VISIBLE else View.GONE
+            boton.visibility = if (PuenteRadio.estaSonando()) View.VISIBLE else View.GONE
         }
         actualizar()
-        ReproductorRadio.observar(actualizar)
+        PuenteRadio.observar(actualizar)
         actividad.lifecycle.addObserver(object : DefaultLifecycleObserver {
             override fun onResume(owner: LifecycleOwner) = actualizar()
-            override fun onDestroy(owner: LifecycleOwner) = ReproductorRadio.dejarDeObservar(actualizar)
+            override fun onDestroy(owner: LifecycleOwner) = PuenteRadio.dejarDeObservar(actualizar)
         })
     }
 }

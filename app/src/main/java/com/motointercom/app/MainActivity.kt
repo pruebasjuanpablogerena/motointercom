@@ -161,7 +161,8 @@ class MainActivity : AppCompatActivity(), IntercomService.Escucha {
         }
 
         findViewById<Button>(R.id.btnRadioOnline).setOnClickListener {
-            startActivity(Intent(this, RadioActivity::class.java))
+            // Abre la radio nueva (Radio Fm Plus).
+            PuenteRadio.abrir(this)
         }
 
         findViewById<Button>(R.id.btnSalaInternet).setOnClickListener {
